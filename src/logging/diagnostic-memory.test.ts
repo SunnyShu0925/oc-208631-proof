@@ -513,6 +513,7 @@ describe("diagnostic memory", () => {
       const mapped = (usedBytes: number) => () => ({
         limitBytes: 1000,
         availableBytes: 1000 - usedBytes,
+        workingSetBytes: undefined,
       });
       emitDiagnosticMemorySample(options, false, mapped(10));
       expect(retire).not.toHaveBeenCalled();
